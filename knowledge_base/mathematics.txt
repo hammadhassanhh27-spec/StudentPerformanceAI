@@ -1,0 +1,16 @@
+Subject: Mathematics
+
+Core Topics:
+Linear Algebra, Matrices, Calculus,
+Probability and Statistics.
+
+Learning Outcomes:
+Solve mathematical problems and apply
+mathematical concepts to artificial intelligence.
+
+Study Recommendations:
+- Practice matrix operations and vectors.
+- Revise differentiation and integration.
+- Solve probability and statistics exercises.
+- Practice numerical problems regularly.
+- Review mistakes from previous assessments.

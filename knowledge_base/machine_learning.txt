@@ -1,0 +1,17 @@
+Subject: Machine Learning
+
+Core Topics:
+Supervised Learning, Unsupervised Learning,
+Regression, Classification, Neural Networks,
+Model Evaluation and Overfitting.
+
+Learning Outcomes:
+Understand machine learning algorithms
+and evaluate model performance.
+
+Study Recommendations:
+- Revise supervised and unsupervised learning.
+- Practice regression and classification problems.
+- Implement basic models using Python.
+- Review precision, recall and accuracy.
+- Practice previous quizzes and assignments.

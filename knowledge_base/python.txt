@@ -1,0 +1,16 @@
+Subject: Python Programming
+
+Core Topics:
+Variables, Data Types, Loops, Functions,
+Lists, Dictionaries and Object-Oriented Programming.
+
+Learning Outcomes:
+Write Python programs and solve basic
+programming problems independently.
+
+Study Recommendations:
+- Practice loops and conditional statements.
+- Solve programming exercises regularly.
+- Revise functions and data structures.
+- Practice debugging and exception handling.
+- Develop small Python projects.
