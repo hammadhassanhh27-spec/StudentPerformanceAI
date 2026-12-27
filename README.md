@@ -25,7 +25,7 @@ personalized academic recommendations using AI agents.
 - Model Context Protocol (MCP)
 - Retrieval-Augmented Generation (RAG)
 - ChromaDB
-- Ollama (Qwen 2.5 3B)
+- qwen2.5:1.5b
 - Pandas
 
 ## AI Agents

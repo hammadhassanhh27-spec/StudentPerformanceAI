@@ -20,42 +20,48 @@ def analyze_student(student_id, section_id):
 
     performance_task = Task(
         description=(
-            "Analyze the following student data:\n"
+            "Analyze this student data:\n"
             "{student_data}\n"
-            "Explain strengths, weak subjects and attendance. "
+            "Identify strengths, weak subjects and attendance. "
             "Follow the provided flags exactly. "
-            "Do not change or invent numerical values."
+            "Do not invent or change numerical values. "
+            "Use short bullet points. Maximum 60 words."
         ),
-        expected_output="A clear student performance analysis.",
+        expected_output="Concise academic performance analysis.",
         agent=performance_agent
     )
 
     recommendation_task = Task(
         description=(
-            "Use the performance analysis and these "
-            "retrieved study materials:\n{study_material}\n"
-            "Give recommendations for flagged subjects. "
-            "Mention available study material sources. "
-            "If material is missing, clearly label advice "
-            "as general guidance."
+            "Provide practical recommendations for flagged subjects. "
+            "Use the retrieved study materials:\n"
+            "{study_material}\n"
+            "Mention available sources. "
+            "Label advice without sources as general guidance. "
+            "Maximum 80 words."
         ),
-        expected_output="Personalized learning recommendations.",
+        expected_output="Short personalized study recommendations.",
         agent=recommendation_agent,
         context=[performance_task]
     )
 
     report_task = Task(
         description=(
-            "Create a structured academic report using "
-            "the following verified data:\n{student_data}\n"
-            "Combine the analysis and recommendations. "
+            "Generate a concise academic report using:\n"
+            "{student_data}\n"
             "Include student details, statistics, strengths, "
-            "weaknesses and an improvement plan. "
-            "Do not invent records or change the flags."
+            "weak subjects and an improvement plan. "
+            "Use the analysis and recommendations. "
+            "Do not invent or modify records. "
+            "Use clear headings and short bullet points. "
+            "Maximum 120 words."
         ),
-        expected_output="A complete student performance report.",
+        expected_output="A concise structured student report.",
         agent=report_agent,
-        context=[performance_task, recommendation_task]
+        context=[
+            performance_task,
+            recommendation_task
+        ]
     )
 
     crew = Crew(
@@ -70,19 +76,22 @@ def analyze_student(student_id, section_id):
             report_task
         ],
         process=Process.sequential,
-        verbose=True,
+        verbose=False,
         tracing=False
     )
 
     student_data = {
-        key: value for key, value in data.items()
+        key: value
+        for key, value in data.items()
         if key != "study_material"
     }
 
     result = crew.kickoff(
         inputs={
             "student_data": json.dumps(student_data),
-            "study_material": json.dumps(data["study_material"])
+            "study_material": json.dumps(
+                data["study_material"]
+            )
         }
     )
 
@@ -98,12 +107,15 @@ if __name__ == "__main__":
 
     student_id = int(input("Enter Student ID: "))
 
-    section_id = input("Enter Section: ").strip().upper()
+    section_id = input(
+        "Enter Section: "
+    ).strip().upper()
 
     result = analyze_student(student_id, section_id)
 
     if "error" in result:
         print(result["error"])
+
     else:
         print("\nFINAL STUDENT REPORT\n")
         print(result["report"])
